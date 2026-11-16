@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f131ea623c5e1436e9a3cdee3f318377, type: 3}
+  m_Name: Rosemary
+  m_EditorClassIdentifier: Assembly-CSharp::GaiasRemedy.DialogueData
+  speakerName: Rosemary
+  portrait: {fileID: 21300000, guid: 131a4af2cdb5a4ed890394bbf6bb91c7, type: 3}
+  entries:
+  - key: healthy
+    lines:
+    - Good morning, Gaia! The herbs are beautiful this season.
+    - If you need any advice about plants, you know where to find me.
+  - key: sick_request
+    lines:
+    - Cough... Gaia, I don't feel well since the forest changed.
+    - Could you make me a cup of herbal tea? Here, take these herbs from my garden.
+    - Brew them in your cooking pot at home. I'd be so grateful...
+  - key: sick_waiting
+    lines:
+    - The herbal tea, dear... brew the herbs in your cooking pot. Please.
+  - key: sick_receive_tea
+    lines:
+    - Oh, thank you, Gaia. I already feel a little better.
+    - Take this sickle. It belonged to my late husband.
+    - It cuts through anything... even the reeds by the lake.
+  - key: sick_thanks
+    lines:
+    - Thank you for the tea. Be careful out there.
+  - key: recovered
+    lines:
+    - Gaia! I feel wonderful. The colours are back!

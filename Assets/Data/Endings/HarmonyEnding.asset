@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6941d5aeeb302417aad9a06388e2091c, type: 3}
+  m_Name: HarmonyEnding
+  m_EditorClassIdentifier: Assembly-CSharp::GaiasRemedy.EndingData
+  type: 1
+  title: Harmony Ending
+  backgroundColor: {r: 0.1, g: 0.22, b: 0.14, a: 1}
+  slides:
+  - image: {fileID: 0}
+    text: The Verdant Seed took root in the Hidden Meadow.
+  - image: {fileID: 0}
+    text: The Heartleaf bloomed, and the roots of the world healed.
+  - image: {fileID: 0}
+    text: Colour returned to the village, and Rosemary came back to her garden.
+  - image: {fileID: 0}
+    text: With all sacred plants in their place, you cured your mother and the world.
+  primaryButtonLabel: Play again

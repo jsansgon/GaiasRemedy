@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58d2845e276834107be333de92cd16b6, type: 3}
+  m_Name: sunpetal
+  m_EditorClassIdentifier: Assembly-CSharp::GaiasRemedy.PlantData
+  id: sunpetal
+  displayName: Sunpetal
+  icon: {fileID: 21300000, guid: 3155c8637ef024fa2bc23c0bfadc66b0, type: 3}
+  pickupThought: A Sunpetal... Its petals are warm, like a little sun.
+  color: {r: 0.96, g: 0.8, b: 0.25, a: 1}
+  plantSprite: {fileID: 21300000, guid: e7a7fb0baf647468886646f50bce6b94, type: 3}
+  emptySprite: {fileID: 21300000, guid: e74dc9dde537f4579bd8aa887a3400be, type: 3}
+  degradationOnExtract: 0.5
+  fusionRecipes:
+  - partner: {fileID: 11400000, guid: 468405a2dd3bb44a192a1a3948793988, type: 2}
+    result: {fileID: 11400000, guid: 94fd66f052def47d181c51d76c58fa13, type: 2}
