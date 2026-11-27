@@ -12,7 +12,7 @@ namespace GaiasRemedy
 
         public static SceneSpawnPoint Find(string id)
         {
-            SceneSpawnPoint[] points = FindObjectsByType<SceneSpawnPoint>(FindObjectsSortMode.None);
+            SceneSpawnPoint[] points = FindObjectsByType<SceneSpawnPoint>();
             foreach (SceneSpawnPoint point in points)
             {
                 if (point.spawnId == id)

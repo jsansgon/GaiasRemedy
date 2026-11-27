@@ -18,8 +18,7 @@ namespace GaiasRemedy
 
         private void Awake()
         {
-            filter = new ContactFilter2D();
-            filter.NoFilter();
+            filter = ContactFilter2D.noFilter;
         }
 
         private void Start()

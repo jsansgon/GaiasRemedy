@@ -23,7 +23,7 @@ namespace GaiasRemedy
 
         private void Start()
         {
-            foreach (CinemachineCamera cam in FindObjectsByType<CinemachineCamera>(FindObjectsSortMode.None))
+            foreach (CinemachineCamera cam in FindObjectsByType<CinemachineCamera>())
                 cam.PreviousStateIsValid = false;
         }
     }
