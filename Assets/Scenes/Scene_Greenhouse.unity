@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 23269459}
   - component: {fileID: 23269458}
   - component: {fileID: 23269457}
+  - component: {fileID: 23269462}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -266,15 +267,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.054687504
+    x: 0.038663484
     y: 0
-    width: 0.25
-    height: 2.4555554
+    width: 0.4582339
+    height: 0.8828523
   near clip plane: 0.3
   far clip plane: 100
   field of view: 40
   orthographic: 1
-  orthographic size: 4.14375
+  orthographic size: 4.0625
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -305,6 +306,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &23269462
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23269456}
+  m_Enabled: 1
 --- !u!1 &324396419
 GameObject:
   m_ObjectHideFlags: 0

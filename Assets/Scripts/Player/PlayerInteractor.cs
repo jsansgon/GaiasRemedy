@@ -10,6 +10,7 @@ namespace GaiasRemedy
         [SerializeField] private Vector2 probeOffset = new Vector2(0f, 0.4f);
         [SerializeField] private SpriteRenderer prompt;
 
+        private AudioSource interactionAudio;
         private readonly List<Collider2D> hits = new List<Collider2D>();
         private ContactFilter2D filter;
         private InputAction interactAction;
@@ -19,6 +20,7 @@ namespace GaiasRemedy
         private void Awake()
         {
             filter = ContactFilter2D.noFilter;
+            interactionAudio = GetComponent<AudioSource>();
         }
 
         private void Start()
@@ -41,7 +43,10 @@ namespace GaiasRemedy
             }
 
             if (Current != null && interactAction != null && interactAction.WasPressedThisFrame() && !manager.UnlockedThisFrame)
+            {
                 Current.Interact(this);
+                interactionAudio?.PlayOneShot(interactionAudio.clip);
+            }
         }
 
         private IInteractable FindClosest()
