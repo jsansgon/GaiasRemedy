@@ -16,7 +16,7 @@ La mare de la Gaia està malalta i només les plantes sagrades de la vall la pod
 - **Cuina**: l'olla permet preparar un te d'herbes o el remei per la mare una vegada tenim dues plantes sagrades a l'inventari.
 - **Hivernacle**: una taula de botànica on deixar les plantes i fusionar les llavors per obtenir una planta nova.
 - **Obstacles**: joncs que cal tallar i una tanca tancada que amaga un lloc especial.
-- **3 finals**: Egoista, Harmonia i Temps esgotat.
+- **2 finals**: Egoista i Harmònic.
 
 ## Controls
 
