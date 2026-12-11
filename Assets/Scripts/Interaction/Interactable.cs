@@ -6,6 +6,7 @@ namespace GaiasRemedy
     {
         bool CanInteract { get; }
         Vector3 PromptPosition { get; }
+        Vector2 InteractionPoint(Vector2 from);
         void Interact(PlayerInteractor interactor);
     }
 
@@ -13,10 +14,36 @@ namespace GaiasRemedy
     {
         [SerializeField] private Vector2 promptOffset = new Vector2(0f, 1.2f);
 
+        private Collider2D facingCollider;
+
+        private bool facingColliderSearched;
+
         protected static GameManager Manager => GameManager.Instance;
 
         public virtual bool CanInteract => true;
         public Vector3 PromptPosition => transform.position + (Vector3)promptOffset;
+
+        public Vector2 InteractionPoint(Vector2 from)
+        {
+            if (facingCollider == null && !facingColliderSearched)
+            {
+                facingColliderSearched = true;
+                foreach (Collider2D col in GetComponentsInChildren<Collider2D>(true))
+                {
+                    if (!col.isTrigger)
+                    {
+                        facingCollider = col;
+                        break;
+                    }
+                }
+            }
+
+            if (facingCollider != null && facingCollider.enabled && facingCollider.gameObject.activeInHierarchy)
+                return facingCollider.ClosestPoint(from);
+
+            return transform.position;
+        }
+
 
         public abstract void Interact(PlayerInteractor interactor);
 
