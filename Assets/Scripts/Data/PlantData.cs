@@ -18,9 +18,6 @@ namespace GaiasRemedy
         public Sprite plantSprite;
         public Sprite emptySprite;
 
-        [Range(0f, 1f)]
-        public float degradationOnExtract = 0.5f;
-
         public List<FusionRecipe> fusionRecipes = new List<FusionRecipe>();
 
         public ItemData FuseWith(PlantData other)

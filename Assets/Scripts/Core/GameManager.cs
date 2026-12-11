@@ -132,16 +132,21 @@ namespace GaiasRemedy
                 lastUnlockFrame = Time.frameCount;
         }
 
-        public void SetDegradation(float value)
+        private void RefreshDegradation()
         {
-            State.degradation = Mathf.Clamp01(value);
+            State.degradation = State.ComputeDegradation();
             GameEvents.RaiseDegradationChanged(State.degradation);
         }
 
         public void SetFlag(string flag)
         {
-            if (State.AddFlag(flag))
-                GameEvents.RaiseFlagSet(flag);
+            if (!State.AddFlag(flag))
+                return;
+
+            if (flag == Flags.HeartleafPlanted)
+                RefreshDegradation();
+
+            GameEvents.RaiseFlagSet(flag);
         }
 
         public bool HasFlag(string flag) => State.HasFlag(flag);
@@ -179,7 +184,7 @@ namespace GaiasRemedy
         private void OnPlantCollected(PlantData plant)
         {
             State.AddFlag(Flags.Collected(plant.id));
-            SetDegradation(State.degradation + plant.degradationOnExtract);
+            RefreshDegradation();
         }
 
         public bool ReturnPlant(PlantData plant)
@@ -189,7 +194,7 @@ namespace GaiasRemedy
 
             Inventory.Remove(plant);
             State.RemoveFlag(Flags.Collected(plant.id));
-            SetDegradation(State.degradation - plant.degradationOnExtract);
+            RefreshDegradation();
             GameEvents.RaisePlantReturned(plant);
             return true;
         }

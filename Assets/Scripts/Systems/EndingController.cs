@@ -54,7 +54,7 @@ namespace GaiasRemedy
             return true;
         }
 
-        public bool HarmonyReached => manager.HasFlag(Flags.HeartleafPlanted) && !manager.State.AnyPlantCollected();
+        public bool HarmonyReached => manager.State.IsFullyRestored;
 
         public void Trigger(EndingType type)
         {

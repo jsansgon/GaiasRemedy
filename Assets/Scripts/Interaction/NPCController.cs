@@ -61,7 +61,7 @@ namespace GaiasRemedy
 
         public NPCState EvaluateState(GameState state)
         {
-            if (state.HasFlag(Flags.HeartleafPlanted))
+            if (state.MissingSacredPlants() < 2)
                 return NPCState.Recovered;
             if (state.degradation >= absentThreshold)
                 return NPCState.Absent;

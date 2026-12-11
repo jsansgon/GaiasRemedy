@@ -43,7 +43,7 @@ namespace GaiasRemedy
                         case QuestState.Requested:
                             return manager.Inventory.Has(herbalTea) ? "sick_receive_tea" : "sick_waiting";
                         default:
-                            return "sick_thanks";
+                            return manager.HasFlag(Flags.HeartleafPlanted) ? "sick_hopeful" : "sick_thanks";
                     }
                 case NPCState.Recovered:
                     return "recovered";

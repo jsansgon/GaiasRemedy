@@ -51,7 +51,7 @@ namespace GaiasRemedy
         public float secondsIntoDay;
         public float degradation;
         public const int BedsPerTable = 5;
-        public const int TableCount = 2;
+        public const int TableCount = 1;
 
         public List<string> bagPlants = new List<string>();
         public List<string> keyItems = new List<string>();
@@ -82,6 +82,23 @@ namespace GaiasRemedy
             }
             return false;
         }
+
+        public int MissingSacredPlants()
+        {
+            int missing = HasFlag(Flags.HeartleafPlanted) ? 0 : 1;
+
+            foreach (string flag in flags)
+            {
+                if (flag.StartsWith(Flags.CollectedPrefix))
+                    missing++;
+            }
+
+            return missing;
+        }
+
+        public float ComputeDegradation() => Mathf.Clamp01((MissingSacredPlants() - 1) / 2f);
+
+        public bool IsFullyRestored => MissingSacredPlants() == 0;
 
         public bool IsOnAnyTable(string plantId) => System.Array.IndexOf(greenhouseBeds, plantId) >= 0;
 

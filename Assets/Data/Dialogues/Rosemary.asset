@@ -34,7 +34,13 @@ MonoBehaviour:
     - It cuts through anything... even the reeds by the lake.
   - key: sick_thanks
     lines:
-    - Thank you for the tea. Be careful out there.
+    - Thank you for the tea, darling. Have you ever considered growing your own herbs?
+    - I bet you could put that old botany table in your greenhouse to good use.
+  - key: sick_hopeful
+    lines:
+    - Cough... Gaia, something changed in the air. It feels lighter.
+    - But the land still aches... as if something was taken and never returned.
   - key: recovered
     lines:
-    - Gaia! I feel wonderful. The colours are back!
+    - Gaia! I feel the land getting healtier each day.
+    - But there's something still missing... What could it be?
