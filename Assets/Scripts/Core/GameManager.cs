@@ -18,6 +18,7 @@ namespace GaiasRemedy
 
         private int pauseRequests;
         private int lastUnlockFrame = -1;
+        private SaveData pendingPlacement;
 
         public static GameManager Instance { get; private set; }
 
@@ -36,6 +37,7 @@ namespace GaiasRemedy
         public bool InputLocked => IsTimePaused || !InGameplay;
 
         public bool UnlockedThisFrame => lastUnlockFrame == Time.frameCount;
+        public bool CanSave => InGameplay && !Endings.EndingActive;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
@@ -77,6 +79,7 @@ namespace GaiasRemedy
 
             SceneManager.sceneLoaded += OnSceneLoaded;
             GameEvents.PlantCollected += OnPlantCollected;
+            GameEvents.EndingTriggered += OnEndingTriggered;
         }
 
         private void OnDestroy()
@@ -98,6 +101,8 @@ namespace GaiasRemedy
 
             if (InGameplay)
                 PublishFullState();
+
+        pendingPlacement = null;
         }
 
         public void StartNewGame()
@@ -109,6 +114,58 @@ namespace GaiasRemedy
             PublishFullState();
             LoadScene(SceneNames.GaiasHouse, GameState.StartSpawnId);
         }
+
+        public bool SaveGame()
+        {
+            if (!CanSave)
+                return false;
+
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player == null)
+                return false;
+
+            PlayerMovement movement = player.GetComponent<PlayerMovement>();
+            SaveData data = new SaveData
+            {
+                savedAtUtc = System.DateTime.UtcNow.ToString("o"),
+                sceneName = SceneManager.GetActiveScene().name,
+                playerPosition = player.transform.position,
+                playerFacing = movement != null ? movement.Facing : Vector2.down,
+                state = State
+            };
+            
+            return SaveSystem.Write(data);
+        }
+
+        public bool ContinueGame()
+        {
+            if (!SaveSystem.TryRead(out SaveData data))
+                return false;
+
+            data.state.Sanitize(DayCycle.TotalDays);
+            State = data.state;
+            pauseRequests = 0;
+            Environment.SnapToDegradation(State.degradation);
+            pendingPlacement = data;
+            LoadScene(data.sceneName, State.spawnId);
+            return true;
+        }
+
+        public bool TryConsumePlayerPlacement(out Vector2 position, out Vector2 facing)
+        {
+            position = Vector2.zero;
+            facing = Vector2.down;
+            if (pendingPlacement == null)
+                return false;
+
+            position = pendingPlacement.playerPosition;
+            facing = pendingPlacement.playerFacing;
+            pendingPlacement = null;
+            return true;
+        }
+
+        private void OnEndingTriggered(EndingType _) => SaveSystem.Delete();
+
 
         public void ReturnToMainMenu()
         {

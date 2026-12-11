@@ -48,6 +48,8 @@ namespace GaiasRemedy
             return Mathf.Lerp(healthySaturation, degradedSaturation, Mathf.Clamp01(degradation));
         }
 
+        public void SnapToDegradation(float degradation) => Snap(degradation);
+
         private void OnNewGameStarted() => Snap(0f);
 
         private void OnDegradationChanged(float degradation)

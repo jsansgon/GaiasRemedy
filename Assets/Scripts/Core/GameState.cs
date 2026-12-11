@@ -40,6 +40,18 @@ namespace GaiasRemedy
         public const string LakePath = "Scene_LakePath";
         public const string FieldPath = "Scene_FieldPath";
         public const string Greenhouse = "Scene_Greenhouse";
+
+        private static readonly HashSet<string> GameplayScenes = new()
+        {
+            GaiasHouse,
+            Village,
+            Forest,
+            LakePath,
+            FieldPath,
+            Greenhouse
+        };
+
+        public static bool IsGameplay(string sceneName) => GameplayScenes.Contains(sceneName);
     }
 
     [Serializable]
@@ -105,5 +117,25 @@ namespace GaiasRemedy
         public string ToJson() => JsonUtility.ToJson(this, true);
 
         public static GameState FromJson(string json) => JsonUtility.FromJson<GameState>(json);
+
+        public void Sanitize(int totalDays)
+        {
+            bagPlants ??= new List<string>();
+            keyItems ??= new List<string>();
+            flags ??= new List<string>();
+
+            int beds = BedsPerTable * TableCount;
+            if (greenhouseBeds == null || greenhouseBeds.Length != beds)
+            {
+                string[] resized = new string[beds];
+                for (int i = 0; i < beds; i++)
+                    resized[i] = greenhouseBeds != null && i < greenhouseBeds.Length ? greenhouseBeds[i] ?? "" : "";
+                greenhouseBeds = resized;
+            }
+
+            day = Mathf.Clamp(day, 1, totalDays);
+            secondsIntoDay = Mathf.Max(0f, secondsIntoDay);
+            degradation = ComputeDegradation();
+        }
     }
 }

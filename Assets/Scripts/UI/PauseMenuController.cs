@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TMPro;
+using System.Collections;
 
 namespace GaiasRemedy
 {
@@ -11,8 +13,13 @@ namespace GaiasRemedy
         [SerializeField] private Button resumeButton;
         [SerializeField] private Button mainMenuButton;
         [SerializeField] private Button quitButton;
+        [SerializeField] private Button saveButton;
+        [SerializeField] private Image statusTextFrame;
+        [SerializeField] private TMP_Text statusText;
+
 
         private InputAction pauseAction;
+        private Coroutine clearStatusRoutine;
 
         public bool IsPaused { get; private set; }
 
@@ -23,6 +30,9 @@ namespace GaiasRemedy
             mainMenuButton.onClick.AddListener(GoToMainMenu);
             if (quitButton != null)
                 quitButton.onClick.AddListener(Quit);
+
+            if (saveButton != null)
+                saveButton.onClick.AddListener(SaveFromMenu);
         }
 
         private void Start()
@@ -37,6 +47,7 @@ namespace GaiasRemedy
 
         private void OnSceneReady(bool _)
         {
+            ClearStatus();
             IsPaused = false;
             panel.SetActive(false);
         }
@@ -59,6 +70,7 @@ namespace GaiasRemedy
 
         private void Pause()
         {
+            ClearStatus();
             IsPaused = true;
             GameManager.Instance.PushPause();
             Time.timeScale = 0f;
@@ -93,6 +105,38 @@ namespace GaiasRemedy
 #else
             Application.Quit();
 #endif
+        }
+        private void SaveFromMenu()
+        {
+            bool saved = GameManager.Instance.SaveGame();
+            SetStatus(saved ? "Game saved" : "Could not save");
+        }
+
+        private IEnumerator ClearStatusAfterDelay()
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            ClearStatus();
+            clearStatusRoutine = null;
+        }
+
+        private void SetStatus(string message)
+        {
+            if (statusText != null && statusTextFrame != null && !statusTextFrame.enabled)
+            {
+                statusTextFrame.enabled = true;
+                statusText.text = message;
+
+                if (clearStatusRoutine != null)
+                    StopCoroutine(clearStatusRoutine);
+
+                clearStatusRoutine = StartCoroutine(ClearStatusAfterDelay());
+            }
+        }
+
+        private void ClearStatus()
+        {
+            statusText.text = "";
+            statusTextFrame.enabled = false;
         }
     }
 }

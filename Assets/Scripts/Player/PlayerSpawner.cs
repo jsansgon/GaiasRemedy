@@ -9,16 +9,26 @@ namespace GaiasRemedy
         private void Awake()
         {
             GameManager manager = GameManager.Instance;
+
+            if (manager != null && manager.TryConsumePlayerPlacement(out Vector2 savedPosition, out Vector2 savedFacing))
+            {
+                Place(savedPosition, savedFacing);
+                return;
+            }
+
             string spawnId = manager != null ? manager.State.spawnId : GameState.StartSpawnId;
             SceneSpawnPoint point = SceneSpawnPoint.Find(spawnId);
-            if (point == null)
-                return;
+            if (point != null)
+                Place(point.transform.position, point.Facing);
+        }
 
-            transform.position = point.transform.position;
+        private void Place(Vector2 position, Vector2 facing)
+        {
+            transform.position = position;
             if (TryGetComponent(out Rigidbody2D body))
-                body.position = point.transform.position;
+                body.position = position;
             if (TryGetComponent(out PlayerMovement movement))
-                movement.Face(point.Facing);
+                movement.Face(facing);
         }
 
         private void Start()
