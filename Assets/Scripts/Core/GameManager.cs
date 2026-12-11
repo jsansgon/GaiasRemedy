@@ -79,7 +79,6 @@ namespace GaiasRemedy
 
             SceneManager.sceneLoaded += OnSceneLoaded;
             GameEvents.PlantCollected += OnPlantCollected;
-            GameEvents.EndingTriggered += OnEndingTriggered;
         }
 
         private void OnDestroy()
@@ -163,9 +162,6 @@ namespace GaiasRemedy
             pendingPlacement = null;
             return true;
         }
-
-        private void OnEndingTriggered(EndingType _) => SaveSystem.Delete();
-
 
         public void ReturnToMainMenu()
         {
