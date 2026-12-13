@@ -1,3 +1,4 @@
+using System.Buffers;
 using UnityEngine;
 
 namespace GaiasRemedy
@@ -61,7 +62,7 @@ namespace GaiasRemedy
 
         public NPCState EvaluateState(GameState state)
         {
-            if (state.MissingSacredPlants() < 2)
+            if (state.degradation == 0 && state.rosemaryQuest != QuestState.NotStarted)
                 return NPCState.Recovered;
             if (state.degradation >= absentThreshold)
                 return NPCState.Absent;

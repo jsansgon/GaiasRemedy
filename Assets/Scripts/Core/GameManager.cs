@@ -19,6 +19,7 @@ namespace GaiasRemedy
         private int pauseRequests;
         private int lastUnlockFrame = -1;
         private SaveData pendingPlacement;
+        private bool introPending;
 
         public static GameManager Instance { get; private set; }
 
@@ -107,6 +108,7 @@ namespace GaiasRemedy
         public void StartNewGame()
         {
             State = new GameState();
+            introPending = true;
             pauseRequests = 0;
             Endings.ResetEnding();
             GameEvents.RaiseNewGameStarted();
@@ -143,6 +145,7 @@ namespace GaiasRemedy
 
             data.state.Sanitize(DayCycle.TotalDays);
             State = data.state;
+            introPending = false;
             pauseRequests = 0;
             Environment.SnapToDegradation(State.degradation);
             pendingPlacement = data;
@@ -249,6 +252,15 @@ namespace GaiasRemedy
             State.RemoveFlag(Flags.Collected(plant.id));
             RefreshDegradation();
             GameEvents.RaisePlantReturned(plant);
+            return true;
+        }
+
+        public bool ConsumeIntroPending()
+        {
+            if (!introPending)
+                return false;
+
+            introPending = false;
             return true;
         }
     }

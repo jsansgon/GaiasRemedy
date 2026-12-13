@@ -114,10 +114,6 @@ namespace GaiasRemedy
 
         public bool IsOnAnyTable(string plantId) => System.Array.IndexOf(greenhouseBeds, plantId) >= 0;
 
-        public string ToJson() => JsonUtility.ToJson(this, true);
-
-        public static GameState FromJson(string json) => JsonUtility.FromJson<GameState>(json);
-
         public void Sanitize(int totalDays)
         {
             bagPlants ??= new List<string>();
