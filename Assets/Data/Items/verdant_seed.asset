@@ -15,4 +15,4 @@ MonoBehaviour:
   id: verdant_seed
   displayName: Verdant Seed
   icon: {fileID: 21300000, guid: 2a832008114a04570a6b2ec2a1fe33d4, type: 3}
-  pickupThought: A green seed... That empty hole behind the field fence! Maybe it could grow there.
+  pickupThought: A green seed with some oil... Maybe it could be used to loosen the field gate.

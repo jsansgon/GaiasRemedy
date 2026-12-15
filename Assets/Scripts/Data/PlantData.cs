@@ -8,7 +8,7 @@ namespace GaiasRemedy
     public class FusionRecipe
     {
         public PlantData partner;
-        public ItemData result;
+        public List<ItemData> result;
     }
 
     [CreateAssetMenu(menuName = "Gaia's Remedy/Plant", fileName = "Plant")]
@@ -20,7 +20,7 @@ namespace GaiasRemedy
 
         public List<FusionRecipe> fusionRecipes = new List<FusionRecipe>();
 
-        public ItemData FuseWith(PlantData other)
+        public List<ItemData> FuseWith(PlantData other)
         {
             foreach (FusionRecipe recipe in fusionRecipes)
             {

@@ -19,7 +19,8 @@ MonoBehaviour:
   color: {r: 0.96, g: 0.8, b: 0.25, a: 1}
   plantSprite: {fileID: 21300000, guid: e7a7fb0baf647468886646f50bce6b94, type: 3}
   emptySprite: {fileID: 21300000, guid: e74dc9dde537f4579bd8aa887a3400be, type: 3}
-  degradationOnExtract: 0.5
   fusionRecipes:
   - partner: {fileID: 11400000, guid: 468405a2dd3bb44a192a1a3948793988, type: 2}
-    result: {fileID: 11400000, guid: 94fd66f052def47d181c51d76c58fa13, type: 2}
+    result:
+    - {fileID: 11400000, guid: 94fd66f052def47d181c51d76c58fa13, type: 2}
+    - {fileID: 11400000, guid: 60c36ab2238694fd78aa26c3aaa8ac6f, type: 2}

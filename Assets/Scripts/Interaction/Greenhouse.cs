@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,6 +8,7 @@ namespace GaiasRemedy
     public class Greenhouse : Interactable
     {
         private static readonly int[] FillOrder = { 2, 1, 3, 0, 4 };
+        private const string VegetableOilId = "vegetable_oil";
 
         [SerializeField] private int tableIndex;
         [SerializeField] private SpriteRenderer[] bedPlantRenderers = new SpriteRenderer[GameState.BedsPerTable];
@@ -90,7 +92,7 @@ namespace GaiasRemedy
             return plants;
         }
 
-        private ItemData FindFusionResult()
+        private List<ItemData> FindFusionResult()
         {
             if (Manager.HasFlag(Flags.SeedFused))
                 return null;
@@ -106,7 +108,7 @@ namespace GaiasRemedy
             {
                 for (int j = 0; j < all.Count; j++)
                 {
-                    ItemData result = i != j ? all[i].FuseWith(all[j]) : null;
+                    List<ItemData> result = i != j ? all[i].FuseWith(all[j]) : null;
                     if (result != null)
                         return result;
                 }
@@ -116,7 +118,7 @@ namespace GaiasRemedy
 
         private void OpenTableDialogue()
         {
-            ItemData fusionResult = FindFusionResult();
+            List<ItemData> fusionResult = FindFusionResult();
             List<string> choices = new List<string>();
             List<Action> actions = new List<Action>();
 
@@ -163,12 +165,15 @@ namespace GaiasRemedy
             Think("I'll keep them in my bag.");
         }
 
-        private void Fuse(ItemData seed)
+        private void Fuse(List<ItemData> results)
         {
-            Manager.Inventory.Add(seed);
+            foreach (ItemData result in results)
+            {
+                Manager.Inventory.Add(result);
+                Think(result.pickupThought);
+            }
+
             Manager.SetFlag(Flags.SeedFused);
-            Manager.SetFlag(Flags.FenceOpened);
-            Think(seed.pickupThought);
         }
 
         private void Refresh()
