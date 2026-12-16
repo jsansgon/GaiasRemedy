@@ -3609,7 +3609,7 @@ MonoBehaviour:
   - {fileID: 568310523}
   - {fileID: 1111571248}
   - {fileID: 268342954}
-  lockedThought: The old gate is stuck. There's something behind it...
+  lockedThought: The old gate is stuck. Maybe something oily would loose the hinges.
   unlockThought: It opened!
 --- !u!61 &568310523
 BoxCollider2D:
@@ -16411,15 +16411,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.057291668
+    x: 0.005729167
     y: 0
-    width: 0.33333334
-    height: 2.4555554
+    width: 0.6666667
+    height: 0.9629629
   near clip plane: 0.3
   far clip plane: 100
   field of view: 40
   orthographic: 1
-  orthographic size: 5.919643
+  orthographic size: 8.125
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
