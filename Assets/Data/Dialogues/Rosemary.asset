@@ -21,7 +21,10 @@ MonoBehaviour:
     - If you need any advice about plants, you know where to find me.
   - key: sick_request
     lines:
-    - Cough... Gaia, I don't feel well since the forest changed.
+    - '*cough*
+
+
+      Gaia, I don''t feel well since the forest changed.'
     - Could you make me a cup of herbal tea? Here, take these herbs from my garden.
     - Brew them in your cooking pot at home. I'd be so grateful...
   - key: sick_waiting
@@ -38,7 +41,10 @@ MonoBehaviour:
     - I bet you could put that old botany table in your greenhouse to good use.
   - key: sick_hopeful
     lines:
-    - Cough... Gaia, something changed in the air. It feels lighter.
+    - '*cough*
+
+
+      Gaia, something changed in the air. It feels lighter.'
     - But the land still aches... as if something was taken and never returned.
   - key: recovered
     lines:
