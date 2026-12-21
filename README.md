@@ -1,6 +1,6 @@
 # Gaia's Remedy
 
-Versió alpha de la demo de _Gaia's Remedy_, un videojoc 2D d'exploració i narrativa amb estètica *cozy pixel art*, desenvolupat amb Unity per al Treball de Fi de Grau d'Enginyeria Informàtica (UOC).
+Demo de _Gaia's Remedy_, un videojoc 2D d'exploració i narrativa ambiental amb estètica *cozy pixel art*, desenvolupat amb Unity per al Treball de Fi de Grau d'Enginyeria Informàtica (UOC).
 
 ## Descripció
 
@@ -8,7 +8,7 @@ La mare de la Gaia està malalta i només les plantes sagrades de la vall la pod
 
 ## Contingut de la demo
 
-- **7 zones**: casa de la Gaia, hivernacle, poble, bosc, camí del llac i camí del camp.
+- **6 zones**: casa de la Gaia, hivernacle, poble, bosc, camí del llac i camí del camp.
 - **Cicle de temps**: 7 dies de joc (1 minut real per dia) amb cicle dia/nit.
 - **Degradació ambiental**: en arrencar una planta, l'entorn es desatura de manera gradual i els arbres s'assequen; tornar-la al seu lloc ho reverteix.
 - **Dos inventaris**: la bossa de plantes de la Gaia i una llista d'objectes clau.
@@ -48,7 +48,7 @@ Tens **7 dies** per curar la mare de la Gaia. Cada planta sagrada que arrenques 
 **Final Egoista**: amb les dues plantes a la bossa, prepara el **remei** a l'olla.
 
 **Final Harmonia**:
-1. A l'**hivernacle** (porta del fons de casa), deixa les dues plantes en una taula i fes la **fusió**: obtens una llavor i s'obre la tanca del **camp** (nord).
+1. A l'**hivernacle** (porta del fons de casa), deixa les dues plantes a la taula botànica i fes la **fusió**: obtens una llavor i un objecte per obrir la tanca del **camp** (nord).
 2. Planta la llavor al forat de darrere la tanca.
 3. Recupera les plantes de la taula i torna-les al seu lloc original.
 
@@ -61,7 +61,7 @@ Tens **7 dies** per curar la mare de la Gaia. Cada planta sagrada que arrenques 
 
 ## Estat del projecte
 
-Demo acadèmica en desenvolupament.
+Demo acadèmica acabada.
 
 ## Desenvolupat amb
 
